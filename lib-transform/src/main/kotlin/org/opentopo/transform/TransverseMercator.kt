@@ -13,13 +13,14 @@ object TransverseMercator {
         scaleFactor: Double = 0.9996,
         falseEasting: Double = 500_000.0,
         falseNorthing: Double = 0.0,
+        eccentricitySquared: Double = Ellipsoid.E2,
     ): ProjectedCoordinate {
         val phi = Math.toRadians(latDeg)
         val lam = Math.toRadians(lonDeg)
         val lam0 = Math.toRadians(centralMeridianDeg)
 
         val a = Ellipsoid.A
-        val e2 = Ellipsoid.E2
+        val e2 = eccentricitySquared
         val ePrime2 = e2 / (1.0 - e2)
 
         val sinPhi = sin(phi)
