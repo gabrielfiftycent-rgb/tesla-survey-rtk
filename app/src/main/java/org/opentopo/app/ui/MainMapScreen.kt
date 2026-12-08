@@ -202,7 +202,7 @@ fun MainMapScreen(
     var transformScreenOpen by remember { mutableStateOf(false) }
 
     // Trig point layer state
-    var trigPointsVisible by remember { mutableStateOf(true) }
+    var trigPointsVisible by remember { mutableStateOf(false) }
     var trigPointCache by remember { mutableStateOf<Map<String, TrigPoint>>(emptyMap()) }
     var selectedTrigPoint by remember { mutableStateOf<TrigPoint?>(null) }
     var verificationResult by remember { mutableStateOf<VerificationResult?>(null) }
@@ -216,7 +216,7 @@ fun MainMapScreen(
 
     // Auto-compute verification residuals when the user is viewing a trig point
     // inside the Trig sheet panel and has a fix. Mirrors the legacy AlertDialog
-    // "Verify" button logic but runs continuously so the inline Verify screen
+    // "Verificar" button logic but runs continuously so the inline Verify screen
     // always shows live residuals without an extra tap.
     LaunchedEffect(
         sheetMode,
@@ -389,7 +389,7 @@ fun MainMapScreen(
                     toneGen.release()
                 } catch (_: Exception) {}
 
-                snackbarHostState.showSnackbar("NTRIP connection lost!")
+                snackbarHostState.showSnackbar("¡Conexión NTRIP perdida!")
             }
         }
     }
@@ -564,7 +564,7 @@ fun MainMapScreen(
                             }
                             HorizontalDivider()
                             DropdownMenuItem(
-                                text = { Text("New Project") },
+                                text = { Text("Nuevo proyecto") },
                                 onClick = {
                                     showNewProjectDialog = true
                                     projectMenuExpanded = false
@@ -604,7 +604,7 @@ fun MainMapScreen(
                     }
                 }
                 SplitButton(
-                    primaryLabel = if (recordingState.isRecording) "Cancel" else "\u25CF Record $nextPointPreview",
+                    primaryLabel = if (recordingState.isRecording) "Cancelar" else "\u25CF Record $nextPointPreview",
                     onPrimaryClick = onRecord,
                     secondaryLabel = "",
                     onSecondaryClick = { sheetMode = SheetMode.SURVEY },
@@ -615,7 +615,7 @@ fun MainMapScreen(
                 Spacer(Modifier.height(10.dp))
 
                 // ── ShortNavigationBar inlined inside the sheet (pill-shaped) ──
-                // The "More" tab opens a full-screen overlay rather than a sheet
+                // The "Más" tab opens a full-screen overlay rather than a sheet
                 // panel, so intercept it here and leave sheetMode unchanged.
                 InlineShortNavBar(
                     selected = sheetMode,
@@ -784,7 +784,7 @@ fun MainMapScreen(
                                 val (initLat, initLng, initZoom) = if (lastLoc != null) {
                                     Triple(lastLoc.latitude, lastLoc.longitude, 15.0)
                                 } else {
-                                    Triple(38.5, 23.8, 7.0)
+                                    Triple(-2.17, -79.9, 7.0)
                                 }
                                 map.cameraPosition = CameraPosition.Builder()
                                     .target(LatLng(initLat, initLng)).zoom(initZoom).build()
@@ -965,7 +965,7 @@ fun MainMapScreen(
                                     "ktima-ortho",
                                     TileSet(
                                         "2.2.0",
-                                        "http://gis.ktimanet.gr/wms/wmsopen/wmsserver.aspx?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=BASEMAP&SRS=EPSG:900913&BBOX={bbox-epsg-3857}&WIDTH=256&HEIGHT=256&FORMAT=image/jpeg",
+                                        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
                                     ),
                                     256,
                                 )
@@ -1119,7 +1119,7 @@ fun MainMapScreen(
                         onDismissRequest = { overflowMenuExpanded = false },
                     ) {
                         DropdownMenuItem(
-                            text = { Text("Connection") },
+                            text = { Text("Conexión") },
                             leadingIcon = { Icon(Icons.Outlined.Cable, null) },
                             onClick = {
                                 overflowMenuExpanded = false
@@ -1127,7 +1127,7 @@ fun MainMapScreen(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("Trig Points (GYS)") },
+                            text = { Text("Puntos geodésicos (GYS)") },
                             leadingIcon = { Icon(Icons.Outlined.PinDrop, null) },
                             onClick = {
                                 overflowMenuExpanded = false
@@ -1135,7 +1135,7 @@ fun MainMapScreen(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("More") },
+                            text = { Text("Más") },
                             leadingIcon = { Icon(Icons.Outlined.Tune, null) },
                             onClick = {
                                 overflowMenuExpanded = false
@@ -1143,7 +1143,7 @@ fun MainMapScreen(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("Export") },
+                            text = { Text("Exportar") },
                             leadingIcon = { Icon(Icons.Outlined.IosShare, null) },
                             onClick = {
                                 overflowMenuExpanded = false
@@ -1152,7 +1152,7 @@ fun MainMapScreen(
                         )
                         HorizontalDivider()
                         DropdownMenuItem(
-                            text = { Text("Layer: Ortho") },
+                            text = { Text("Imagen Esri (Esri y colaboradores)") },
                             leadingIcon = {
                                 if (orthoVisible) Icon(Icons.Filled.Check, null, Modifier.size(18.dp))
                                 else Icon(Icons.Outlined.Layers, null, Modifier.size(18.dp))
@@ -1170,7 +1170,7 @@ fun MainMapScreen(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("Layer: Contours") },
+                            text = { Text("Capa: curvas de nivel") },
                             leadingIcon = {
                                 if (contoursVisible) Icon(Icons.Filled.Check, null, Modifier.size(18.dp))
                                 else Icon(Icons.Outlined.Layers, null, Modifier.size(18.dp))
@@ -1192,7 +1192,7 @@ fun MainMapScreen(
                         // user has active. Separated from the "Layer:" items visually
                         // to make that clear.
                         DropdownMenuItem(
-                            text = { Text("Show Trig Points (GYS)") },
+                            text = { Text("Mostrar puntos geodésicos (GYS)") },
                             leadingIcon = {
                                 if (trigPointsVisible) Icon(Icons.Filled.Check, null, Modifier.size(18.dp))
                                 else Icon(Icons.Outlined.PinDrop, null, Modifier.size(18.dp))
@@ -1257,7 +1257,7 @@ fun MainMapScreen(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 Icons.Outlined.GpsFixed,
-                                contentDescription = "Center on me",
+                                contentDescription = "Centrar en mi posición",
                             )
                         }
                     }
@@ -1294,7 +1294,7 @@ fun MainMapScreen(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 Icons.Outlined.Layers,
-                                contentDescription = "Cycle basemap",
+                                contentDescription = "Cambiar mapa base",
                             )
                         }
                     }
@@ -1468,7 +1468,7 @@ fun MainMapScreen(
                                     selectedTrigPoint = null
                                 },
                             ) {
-                                Text("Verify")
+                                Text("Verificar")
                             }
                         }
                     }
@@ -1488,14 +1488,14 @@ fun MainMapScreen(
                                 selectedTrigPoint = null
                             },
                         ) {
-                            Text("Stakeout")
+                            Text("Replanteo")
                         }
                     }
                 }
             },
             dismissButton = {
                 TextButton(onClick = { selectedTrigPoint = null }) {
-                    Text("Close")
+                    Text("Cerrar")
                 }
             },
         )
@@ -1805,7 +1805,7 @@ fun MainMapScreen(
  * Inline pill-shaped ShortNavigationBar rendered inside the bottom peek sheet.
  *
  * Matches the v2 mockup (`.short-nav` at surface-container, 999 radius, 4 tabs).
- * Renders the four primary tabs (GNSS, Survey, Stake, More). The Map tab is mapped to "More"
+ * Renders the four primary tabs (GNSS, Survey, Stake, More). The Map tab is mapped to "Más"
  * which routes to the Tools sheet so the user can escape back to overflow commands.
  */
 @Composable
@@ -1817,7 +1817,7 @@ private fun InlineShortNavBar(
         Triple(SheetMode.CONNECTION, "GNSS", Icons.Outlined.Cable),
         Triple(SheetMode.SURVEY, "Survey", Icons.Outlined.RadioButtonChecked),
         Triple(SheetMode.STAKEOUT, "Stake", Icons.Outlined.NearMe),
-        Triple(SheetMode.TOOLS, "More", Icons.Outlined.Tune),
+        Triple(SheetMode.TOOLS, "Más", Icons.Outlined.Tune),
     )
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -1993,20 +1993,20 @@ private fun NewProjectHeaderDialog(
                 tint = MaterialTheme.colorScheme.primary,
             )
         },
-        title = { Text("New Project") },
+        title = { Text("Nuevo proyecto") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 androidx.compose.material3.OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Name") },
+                    label = { Text("Nombre") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 androidx.compose.material3.OutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text("Description") },
+                    label = { Text("Descripción") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -2029,12 +2029,12 @@ private fun NewProjectHeaderDialog(
                 },
                 enabled = name.isNotBlank(),
             ) {
-                Text("Create")
+                Text("Crear")
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text("Cancelar")
             }
         },
     )
